@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Guide gratuit – Crée du contenu IA sans te montrer | Métro Boulot</title>
+<meta name="description" content="La méthode pour lancer ton plan B en ligne avec du contenu IA faceless — même en partant de zéro.">
+<style>
+
+/* ─── RESET ─── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* ─── SLIDER CONTAINER ─── */
+#slider {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+/* ─── SLIDE BASE ─── */
+.slide {
+  min-width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.slide-inner {
+  width: 100%;
+  max-width: 640px;
+  position: relative;
+  z-index: 2;
+}
+
+/* scroll interne si contenu dépasse */
+.slide.scrollable {
+  align-items: flex-start;
+  overflow-y: auto;
+  padding-top: 70px;
+  padding-bottom: 80px;
+}
+.slide.scrollable .slide-inner {
+  margin: 0 auto;
+}
+
+/* ─── PROGRESS BAR ─── */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: #c8f264;
+  transition: width 0.5s ease;
+  z-index: 100;
+}
+
+/* ─── NAV DOTS ─── */
+#dots {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.dot.dark { background: rgba(0,0,0,0.15); }
+.dot.active { width: 22px; border-radius: 3px; background: #c8f264; }
+
+/* ─── ARROW NAV ─── */
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 100;
+  transition: opacity 0.3s, transform 0.2s;
+  border: none;
+  outline: none;
+}
+.nav-arrow:hover { transform: translateY(-50%) scale(1.1); }
+.nav-arrow.hidden { opacity: 0; pointer-events: none; }
+#nav-prev {
+  left: 16px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+#nav-next {
+  right: 16px;
+  background: #c8f264;
+  color: #060608;
+}
+#nav-prev.dark-mode {
+  background: rgba(0,0,0,0.06);
+  color: rgba(0,0,0,0.3);
+  border: 1px solid rgba(0,0,0,0.1);
+}
+#nav-next.last-slide {
+  background: #c8f264;
+  color: #060608;
+}
+
+/* ─── SLIDE COUNTER ─── */
+#counter {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  z-index: 100;
+}
+#counter.light { color: rgba(255,255,255,0.25); }
+#counter.dark { color: rgba(0,0,0,0.2); }
+
+/* ═══════════════════════════════════════
+   SLIDE 1 — COVER
+═══════════════════════════════════════ */
+.s1 { background: #060608; }
+
+/* Orbes */
+.s1::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,242,100,0.13) 0%, transparent 65%);
+  top: -150px; right: -150px;
+  pointer-events: none;
+}
+.s1::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(100,136,242,0.08) 0%, transparent 65%);
+  bottom: -80px; left: -80px;
+  pointer-events: none;
+}
+/* Grille */
+.s1-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.s1-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200,242,100,0.1);
+  border: 1px solid rgba(200,242,100,0.2);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 11px;
+  color: #c8f264;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.s1-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: #c8f264;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.4; transform:scale(0.7); }
+}
+.s1 h1 {
+  font-size: clamp(40px, 9vw, 74px);
+  font-weight: 900;
+  line-height: 0.93;
+  letter-spacing: -2.5px;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.s1 h1 .acc { color: #c8f264; }
+.s1 p {
+  font-size: 16px;
+  color: #777;
+  line-height: 1.65;
+  max-width: 420px;
+  margin-bottom: 40px;
+}
+.s1-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+.s1-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #ccc;
+}
+.check-icon {
+  width: 22px; height: 22px;
+  background: rgba(200,242,100,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #c8f264;
+  flex-shrink: 0;
+}
+.s1-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #444;
+  font-size: 13px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.s1-start-circle {
+  width: 40px; height: 40px;
+  border: 1px solid #222;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 2 — OPPORTUNITÉ
+═══════════════════════════════════════ */
+.s2 { background: #f6f5f0; justify-content: flex-start; align-items: flex-start; overflow-y: auto; padding-top: 60px; padding-bottom: 80px; }
+.s2 .slide-inner { margin: 0 auto; }
+
+.label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: block;
+}
+.label-dark { color: #999; }
+.label-light { color: #444; }
+
+.s2 h2 {
+  font-size: clamp(28px, 6vw, 50px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.0;
+  color: #111;
+  margin-bottom: 28px;
+}
+.highlight-box {
+  background: #060608;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+}
+.highlight-box p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #bbb;
+}
+.highlight-box .acc { color: #c8f264; font-weight: 700; }
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.two-col p { font-size: 14px; line-height: 1.8; color: #555; }
+@media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════════════
+   SLIDE 3 — ERREURS
+═══════════════════════════════════════ */
+.s3 { background: #060608; justify-content: flex-start; align-items: flex-start; overflow-y: auto; padding-top: 60px; padding-bottom: 80px; }
+.s3 .slide-inner { margin: 0 auto; }
+
+/* Orbe fond s3 */
+.s3-orb {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,242,100,0.07) 0%, transparent 65%);
+  bottom: -100px; right: -100px;
+  pointer-events: none;
+  z-index: 1;
+}
+.s3 h2 {
+  font-size: clamp(28px, 6vw, 50px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.0;
+  color: #fff;
+  margin-bottom: 36px;
+}
+.s3 h2 .acc { color: #c8f264; }
+.erreur-item {
+  border-top: 1px solid #141414;
+  padding: 24px 0;
+  display: flex;
+  gap: 20px;
+}
+.erreur-item:last-of-type { border-bottom: 1px solid #141414; margin-bottom: 0; }
+.erreur-num {
+  font-size: 50px;
+  font-weight: 900;
+  color: #141414;
+  line-height: 1;
+  min-width: 58px;
+  flex-shrink: 0;
+}
+.erreur-body h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.erreur-body p { font-size: 13.5px; line-height: 1.75; color: #aaa; margin-bottom: 10px; }
+.pill {
+  display: inline-block;
+  background: #111;
+  border: 1px solid #252525;
+  border-radius: 100px;
+  padding: 4px 13px;
+  font-size: 12px;
+  color: #c8f264;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 4 — MÉTHODE
+═══════════════════════════════════════ */
+.s4 { background: #fff; justify-content: flex-start; align-items: flex-start; overflow-y: auto; padding-top: 60px; padding-bottom: 80px; }
+.s4 .slide-inner { margin: 0 auto; }
+.s4 h2 {
+  font-size: clamp(26px, 5vw, 44px);
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  line-height: 1.0;
+  color: #111;
+  margin-bottom: 36px;
+}
+.etape {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 28px;
+  align-items: flex-start;
+}
+.etape-num {
+  width: 40px; height: 40px;
+  background: #060608;
+  color: #c8f264;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.etape-body h3 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 7px; }
+.etape-body p { font-size: 13.5px; line-height: 1.7; color: #555; margin-bottom: 10px; }
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.checks span {
+  background: #f4f4f4;
+  border-radius: 7px;
+  padding: 4px 11px;
+  font-size: 12.5px;
+  color: #444;
+}
+.checks span::before { content: "✓ "; color: #111; font-weight: 700; }
+.prompt-box {
+  background: #060608;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 12.5px;
+  color: #c8f264;
+  font-family: 'Courier New', monospace;
+  margin-top: 10px;
+  line-height: 1.65;
+  border-left: 3px solid #c8f264;
+}
+.divider { border: none; border-top: 1px solid #eee; margin: 4px 0 24px; }
+
+/* ═══════════════════════════════════════
+   SLIDE 5 — IDÉES
+═══════════════════════════════════════ */
+.s5 { background: #060608; justify-content: flex-start; align-items: flex-start; overflow-y: auto; padding-top: 60px; padding-bottom: 80px; }
+.s5 .slide-inner { margin: 0 auto; }
+.s5-orb {
+  position: absolute;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,242,100,0.08) 0%, transparent 65%);
+  top: -80px; left: -80px;
+  pointer-events: none;
+  z-index: 1;
+}
+.s5 h2 {
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.0;
+  color: #fff;
+  margin-bottom: 36px;
+}
+.s5 h2 .acc { color: #c8f264; }
+.idee-item {
+  border-top: 1px solid #141414;
+  padding: 18px 0;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.idee-item:last-of-type { border-bottom: 1px solid #141414; }
+.idee-n { font-size: 12px; font-weight: 700; color: #282828; min-width: 26px; margin-top: 3px; }
+.idee-body { flex: 1; }
+.idee-body h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.idee-body p { font-size: 12.5px; color: #888; line-height: 1.55; }
+.idee-tag {
+  flex-shrink: 0;
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 100px;
+  padding: 3px 11px;
+  font-size: 11px;
+  color: #555;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 6 — FAIRE RÉAGIR (ex-CTA)
+═══════════════════════════════════════ */
+.s6 { background: #f6f5f0; justify-content: flex-start; align-items: flex-start; overflow-y: auto; padding-top: 60px; padding-bottom: 80px; }
+.s6 .slide-inner { margin: 0 auto; }
+.s6 h2 {
+  font-size: clamp(26px, 5vw, 44px);
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  line-height: 1.0;
+  color: #111;
+  margin-bottom: 10px;
+}
+.section-intro { font-size: 14.5px; color: #666; margin-bottom: 28px; line-height: 1.65; }
+.react-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  border: 1px solid #e8e8e8;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.react-n { font-size: 28px; font-weight: 900; color: #ececec; min-width: 38px; line-height: 1; }
+.react-body h3 { font-size: 14.5px; font-weight: 700; color: #111; margin-bottom: 7px; }
+.react-body .ex {
+  font-size: 13px;
+  color: #444;
+  font-style: italic;
+  background: #f8f8f8;
+  border-left: 3px solid #c8f264;
+  padding: 9px 13px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 7px;
+}
+.react-body p { font-size: 12.5px; color: #999; line-height: 1.55; }
+
+/* ═══════════════════════════════════════
+   SLIDE 7 — PREMIERS REVENUS
+═══════════════════════════════════════ */
+.s7 { background: #fff; justify-content: flex-start; align-items: flex-start; overflow-y: auto; padding-top: 60px; padding-bottom: 80px; }
+.s7 .slide-inner { margin: 0 auto; }
+.s7 h2 {
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  line-height: 1.0;
+  color: #111;
+  margin-bottom: 10px;
+}
+.s7-intro { font-size: 14.5px; color: #555; margin-bottom: 28px; line-height: 1.65; }
+.revenu-block {
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 14px;
+  border: 1px solid #eee;
+}
+.revenu-block h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.revenu-icon {
+  width: 30px; height: 30px;
+  background: #060608;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+.revenu-block p { font-size: 13.5px; color: #555; line-height: 1.7; }
+.revenu-block .tip {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 12px;
+  color: #5a8a00;
+  background: rgba(200,242,100,0.15);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-weight: 600;
+}
+.honest-box {
+  background: #f9f9f9;
+  border-radius: 14px;
+  padding: 22px 24px;
+  border-left: 4px solid #060608;
+  margin-top: 8px;
+}
+.honest-box p { font-size: 13.5px; color: #555; line-height: 1.75; }
+.honest-box strong { color: #111; }
+
+/* ═══════════════════════════════════════
+   SLIDE 8 — GROWTH MASTER
+═══════════════════════════════════════ */
+.s8 { background: #060608; justify-content: flex-start; align-items: flex-start; overflow-y: auto; padding-top: 60px; padding-bottom: 80px; }
+.s8 .slide-inner { margin: 0 auto; }
+
+/* Orbe s8 */
+.s8-orb1 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,242,100,0.1) 0%, transparent 65%);
+  top: -200px; right: -150px;
+  pointer-events: none;
+  z-index: 1;
+}
+.s8-orb2 {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(100,136,242,0.07) 0%, transparent 65%);
+  bottom: -100px; left: -80px;
+  pointer-events: none;
+  z-index: 1;
+}
+.gm-tag {
+  display: inline-block;
+  background: rgba(200,242,100,0.1);
+  border: 1px solid rgba(200,242,100,0.2);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 10px;
+  color: #c8f264;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.s8 h2 {
+  font-size: clamp(34px, 7vw, 58px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 0.97;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.s8 h2 .acc { color: #c8f264; }
+.s8-sub {
+  font-size: 15px;
+  color: #777;
+  line-height: 1.65;
+  margin-bottom: 32px;
+  max-width: 500px;
+}
+.gm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 28px;
+}
+@media (max-width: 520px) { .gm-grid { grid-template-columns: 1fr; } }
+.gm-item {
+  background: #0e0e10;
+  border: 1px solid #1c1c1e;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.gm-dot { color: #c8f264; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.gm-item strong { display: block; font-size: 13px; color: #eee; margin-bottom: 4px; }
+.gm-item p { font-size: 12px; color: #666; line-height: 1.55; }
+
+/* Pricing */
+.pricing-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+@media (max-width: 520px) { .pricing-row { grid-template-columns: 1fr; } }
+.price-box { border-radius: 14px; padding: 20px 16px; text-align: center; }
+.price-box.std { background: #0e0e10; border: 1px solid #1c1c1e; }
+.price-box.featured { background: #c8f264; }
+.price-box .badge { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 9px; }
+.price-box.std .badge { color: #444; }
+.price-box.featured .badge { color: #2a4a00; font-weight: 700; }
+.price-box .amt { font-size: 32px; font-weight: 900; display: block; line-height: 1; margin-bottom: 3px; }
+.price-box.std .amt { color: #fff; }
+.price-box.featured .amt { color: #060608; }
+.price-box .per { font-size: 13px; font-weight: 400; }
+.price-box.std .per { color: #555; }
+.price-box.featured .per { color: #333; }
+.price-box .subtag { font-size: 11px; display: block; margin-top: 7px; }
+.price-box.std .subtag { color: #2a2a2a; }
+.price-box.featured .subtag { color: #3a4a00; font-weight: 600; }
+
+/* Garantie */
+.garantie {
+  background: #0e0e10;
+  border: 1px solid #1c1c1e;
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.garantie-icon { font-size: 32px; flex-shrink: 0; }
+.garantie strong { font-size: 16px; color: #fff; display: block; margin-bottom: 5px; }
+.garantie p { font-size: 13px; color: #888; line-height: 1.6; }
+
+/* Bouton CTA */
+.cta-wrap { text-align: center; margin-bottom: 28px; }
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: #c8f264;
+  color: #060608;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 20px 40px;
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 50px rgba(200,242,100,0.3);
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 0 70px rgba(200,242,100,0.45); }
+.cta-arrow {
+  width: 36px; height: 36px;
+  background: #060608;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.cta-sub { margin-top: 14px; font-size: 12.5px; color: #444; }
+.cta-sub strong { color: #666; }
+.disclaimer {
+  font-size: 11.5px;
+  color: #2a2a2a;
+  line-height: 1.7;
+  border-top: 1px solid #141414;
+  padding-top: 20px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ─── PROGRESS BAR ─── -->
+<div id="progress-bar"></div>
+
+<!-- ─── COUNTER ─── -->
+<div id="counter" class="light">1 / 8</div>
+
+<!-- ─── NAVIGATION ARROWS ─── -->
+<button class="nav-arrow hidden" id="nav-prev" onclick="goTo(current - 1)">←</button>
+<button class="nav-arrow" id="nav-next" onclick="goTo(current + 1)">→</button>
+
+<!-- ─── DOTS ─── -->
+<div id="dots"></div>
+
+<!-- ════════════════════════════════════════════
+     SLIDER
+════════════════════════════════════════════ -->
+<div id="slider">
+
+  <!-- ══ SLIDE 1 — COUVERTURE ══ -->
+  <div class="slide s1">
+    <div class="s1-grid"></div>
+    <div class="slide-inner">
+      <div class="s1-tag">Guide gratuit · Métro Boulot</div>
+      <h1>Crée du contenu IA.<br><span class="acc">Sans te montrer.</span></h1>
+      <p>La méthode pour lancer ton plan B en ligne — même si tu pars de zéro, même si tu n'as jamais rien créé.</p>
+      <div class="s1-checks">
+        <div class="s1-check">
+          <div class="check-icon">✓</div>
+          <span>Pas besoin de te filmer ni de montrer ton visage</span>
+        </div>
+        <div class="s1-check">
+          <div class="check-icon">✓</div>
+          <span>Pas besoin de compétences techniques particulières</span>
+        </div>
+        <div class="s1-check">
+          <div class="check-icon">✓</div>
+          <span>Des outils accessibles aujourd'hui, dont certains gratuits</span>
+        </div>
+      </div>
+      <button class="s1-start" onclick="goTo(1)">
+        <div class="s1-start-circle">→</div>
+        <span>Commence à lire</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 2 — OPPORTUNITÉ ══ -->
+  <div class="slide s2">
+    <div class="slide-inner">
+      <span class="label label-dark">01 / Pourquoi maintenant</span>
+      <h2>Le contenu faceless explose en ce moment.</h2>
+      <div class="highlight-box">
+        <p>
+          Tu n'as pas besoin d'être influenceur.<br>
+          Tu n'as pas besoin de te filmer.<br>
+          Tu n'as pas besoin d'un bureau instagrammable.<br><br>
+          <span class="acc">En 2025, l'IA a changé les règles.</span>
+        </p>
+      </div>
+      <div class="two-col">
+        <p>Des milliers de créateurs publient chaque jour des vidéos qui cartonnent… sans jamais apparaître à l'écran. Avatars IA, voix de synthèse, vidéos animées générées en quelques minutes.</p>
+        <p>Ce type de contenu peut générer des revenus via l'affiliation, les produits digitaux, les partenariats. Pas du jour au lendemain — mais avec de la méthode et de la régularité, c'est une vraie piste pour un plan B solide.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 3 — ERREURS ══ -->
+  <div class="slide s3">
+    <div class="s3-orb"></div>
+    <div class="slide-inner" style="position:relative;z-index:2;">
+      <span class="label label-light">02 / Ce qu'il faut éviter</span>
+      <h2>Les <span class="acc">3 erreurs</span> qui font perdre du temps</h2>
+      <div class="erreur-item">
+        <div class="erreur-num">01</div>
+        <div class="erreur-body">
+          <h3>Utiliser des images de mauvaise qualité</h3>
+          <p>L'IA travaille avec ce que tu lui donnes. Une photo floue ou prise de côté ? Elle va produire un résultat flou et de côté. Règle simple : toujours partir d'une image nette, visage de face, bien éclairée.</p>
+          <span class="pill">Minimum 1024×1024 px · éclairage naturel</span>
+        </div>
+      </div>
+      <div class="erreur-item">
+        <div class="erreur-num">02</div>
+        <div class="erreur-body">
+          <h3>Tester 5 outils à la fois</h3>
+          <p>Beaucoup de débutants dispersent leur énergie sur plusieurs outils en même temps et abandonnent au bout de 2 semaines. Ce qui fonctionne : un seul outil, un seul format, 30 jours. Ensuite tu diversifies.</p>
+          <span class="pill">1 outil → 1 format → 30 jours</span>
+        </div>
+      </div>
+      <div class="erreur-item">
+        <div class="erreur-num">03</div>
+        <div class="erreur-body">
+          <h3>Attendre que ce soit parfait pour publier</h3>
+          <p>La maîtrise vient de la pratique, pas de la perfection. Ton 10ème contenu sera bien meilleur que le 1er. Mais pour avoir un 10ème, il faut publier le 1er.</p>
+          <span class="pill">Publie imparfait. Améliore ensuite.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 4 — MÉTHODE ══ -->
+  <div class="slide s4">
+    <div class="slide-inner">
+      <span class="label label-dark">03 / La méthode</span>
+      <h2>Créer une vidéo IA en 3 étapes</h2>
+      <div class="etape">
+        <div class="etape-num">1</div>
+        <div class="etape-body">
+          <h3>Une image de personnage — ton avatar</h3>
+          <p>C'est le visage de ton contenu. Pas le tien — celui d'un personnage IA que tu génères avec Leonardo AI, Midjourney ou Gemini de Google.</p>
+          <div class="checks">
+            <span>Visage de face, expression neutre</span>
+            <span>Fond simple, éclairage naturel</span>
+            <span>Haute résolution (min. 1024×1024)</span>
+            <span>Pas d'accessoire qui cache le visage</span>
+          </div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="etape">
+        <div class="etape-num">2</div>
+        <div class="etape-body">
+          <h3>Une vidéo de référence — le mouvement</h3>
+          <p>Une courte vidéo (15–30s) qui va dicter le mouvement de ton avatar. Tu peux en trouver gratuitement sur Pexels ou Pixabay.</p>
+          <div class="checks">
+            <span>Un seul sujet, cadrage stable</span>
+            <span>Mouvement fluide, pas de coupures</span>
+            <span>Éclairage cohérent avec l'avatar</span>
+          </div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="etape">
+        <div class="etape-num">3</div>
+        <div class="etape-body">
+          <h3>Un outil pour animer — Higgsfield AI ou Kling</h3>
+          <p>Tu importes ton avatar + ta vidéo de référence. Tu ajoutes un court texte en anglais pour décrire l'ambiance. L'IA génère ta vidéo.</p>
+          <div class="prompt-box">"Match the reference motion exactly. Keep the character's appearance unchanged. Soft natural lighting, clean background."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 5 — IDÉES ══ -->
+  <div class="slide s5">
+    <div class="s5-orb"></div>
+    <div class="slide-inner" style="position:relative;z-index:2;">
+      <span class="label label-light">04 / Tes premiers contenus</span>
+      <h2><span class="acc">5 idées</span> à poster<br>dès cette semaine</h2>
+      <div class="idee-item">
+        <div class="idee-n">01</div>
+        <div class="idee-body">
+          <h3>"J'ai testé cet outil IA pendant 7 jours — voilà ce que j'ai appris"</h3>
+          <p>Format retour d'expérience honnête. Génère beaucoup de confiance.</p>
+        </div>
+        <div class="idee-tag">Expérience</div>
+      </div>
+      <div class="idee-item">
+        <div class="idee-n">02</div>
+        <div class="idee-body">
+          <h3>"3 erreurs que font les débutants sur Instagram en 2025"</h3>
+          <p>Les gens adorent se reconnaître. Fort taux de réponses.</p>
+        </div>
+        <div class="idee-tag">Éducatif</div>
+      </div>
+      <div class="idee-item">
+        <div class="idee-n">03</div>
+        <div class="idee-body">
+          <h3>"Comment j'ai créé cette vidéo sans me filmer"</h3>
+          <p>Les coulisses fascinent — surtout quand le résultat surprend.</p>
+        </div>
+        <div class="idee-tag">Coulisses</div>
+      </div>
+      <div class="idee-item">
+        <div class="idee-n">04</div>
+        <div class="idee-body">
+          <h3>"Mon plan B pour ne plus dépendre d'un seul salaire"</h3>
+          <p>Sujet universel. Fort engagement. Crée une vraie connexion.</p>
+        </div>
+        <div class="idee-tag">Storytelling</div>
+      </div>
+      <div class="idee-item">
+        <div class="idee-n">05</div>
+        <div class="idee-body">
+          <h3>"5 outils IA gratuits que j'aurais voulu connaître plus tôt"</h3>
+          <p>Contenu de valeur pure. Très partageable.</p>
+        </div>
+        <div class="idee-tag">Liste</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 6 — FAIRE RÉAGIR ══ -->
+  <div class="slide s6">
+    <div class="slide-inner">
+      <span class="label label-dark">05 / Faire réagir ton audience</span>
+      <h2>Comment pousser les gens à commenter tes vidéos</h2>
+      <p class="section-intro">
+        Publier une vidéo, c'est bien. Mais si tu ne demandes rien à la fin, les gens regardent et passent à autre chose. Voilà 4 façons simples de les faire réagir — et pourquoi ça marche.
+      </p>
+      <div class="react-card">
+        <div class="react-n">01</div>
+        <div class="react-body">
+          <h3>Le mot à commenter</h3>
+          <div class="ex">"Commente GUIDE pour recevoir le guide gratuit en DM"</div>
+          <p>Simple, efficace. La personne fait une action, tu réponds avec le lien. L'algorithme adore ça.</p>
+        </div>
+      </div>
+      <div class="react-card">
+        <div class="react-n">02</div>
+        <div class="react-body">
+          <h3>La question directe</h3>
+          <div class="ex">"Et toi, tu perdrais du temps sur quelle partie ?"</div>
+          <p>Les gens adorent donner leur avis. Et leurs réponses t'inspirent tes prochaines vidéos.</p>
+        </div>
+      </div>
+      <div class="react-card">
+        <div class="react-n">03</div>
+        <div class="react-body">
+          <h3>Le choix entre deux options</h3>
+          <div class="ex">"Commente 1 si tu cherches encore ton outil — 2 si tu crées déjà"</div>
+          <p>Ultra simple à faire, fort taux de réponse. Tu comprends rapidement où en est ton audience.</p>
+        </div>
+      </div>
+      <div class="react-card">
+        <div class="react-n">04</div>
+        <div class="react-body">
+          <h3>Le "tag quelqu'un"</h3>
+          <div class="ex">"Tag quelqu'un qui veut créer du contenu mais ne sait pas par où commencer"</div>
+          <p>Tes abonnés font la promo à ta place. Naturellement, sans budget.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 7 — PREMIERS REVENUS ══ -->
+  <div class="slide s7">
+    <div class="slide-inner">
+      <span class="label label-dark">06 / Tes premiers revenus</span>
+      <h2>Comment ton contenu<br>peut commencer à rapporter</h2>
+      <p class="s7-intro">
+        Tu crées du contenu. Des gens te suivent. La question logique arrive : comment ça peut générer de l'argent ? Voilà les 3 chemins les plus accessibles quand on démarre de zéro.
+      </p>
+      <div class="revenu-block">
+        <h3>
+          <div class="revenu-icon">🔗</div>
+          Recommander des produits qu'on aime (l'affiliation)
+        </h3>
+        <p>Tu parles d'un outil ou d'une formation dans tes vidéos. Tu mets un lien spécial. Si quelqu'un achète via ce lien, tu touches une commission — sans gérer de stock, sans client à suivre.</p>
+        <span class="tip">→ Accessible dès les premiers abonnés. Zéro stock, zéro gestion.</span>
+      </div>
+      <div class="revenu-block">
+        <h3>
+          <div class="revenu-icon">📦</div>
+          Vendre quelque chose que tu as créé une fois
+        </h3>
+        <p>Un guide PDF, un pack de prompts IA, un template. Tu le crées une seule fois. Ensuite tu le vends autant de fois que tu veux. Ton contenu est ta vitrine.</p>
+        <span class="tip">→ Tu crées une fois, tu vends à l'infini.</span>
+      </div>
+      <div class="revenu-block">
+        <h3>
+          <div class="revenu-icon">🤝</div>
+          Les marques qui te contactent
+        </h3>
+        <p>Quand ton audience grandit, des marques peuvent te proposer des collaborations payantes. Et en contenu faceless, ce qui compte, c'est ta créativité et ta niche — pas ton visage.</p>
+        <span class="tip">→ Possible avec une petite audience très engagée.</span>
+      </div>
+      <div class="honest-box">
+        <p><strong>Soyons honnêtes.</strong> Ces revenus ne tombent pas du ciel. Ils demandent du temps, de la constance, et d'apprendre les bons gestes dans le bon ordre. Les résultats dépendent entièrement de ce que tu mets en place.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 8 — GROWTH MASTER ══ -->
+  <div class="slide s8">
+    <div class="s8-orb1"></div>
+    <div class="s8-orb2"></div>
+    <div class="slide-inner" style="position:relative;z-index:2;">
+      <div class="gm-tag">Aller plus loin</div>
+      <h2>Tu veux avancer<br><span class="acc">plus vite ?</span></h2>
+      <p class="s8-sub">Ce guide t'a donné les bases. La maîtrise vient de la pratique — et la pratique est plus efficace quand tu as un cadre clair et des gens qui avancent avec toi.</p>
+      <div class="gm-grid">
+        <div class="gm-item">
+          <div class="gm-dot">▸</div>
+          <div>
+            <strong>Formations complètes</strong>
+            <p>Contenu IA, affiliation, produits digitaux, UGC, YouTube — tout en un endroit.</p>
+          </div>
+        </div>
+        <div class="gm-item">
+          <div class="gm-dot">▸</div>
+          <div>
+            <strong>Communauté active</strong>
+            <p>Des créateurs francophones qui partagent ce qui fonctionne vraiment.</p>
+          </div>
+        </div>
+        <div class="gm-item">
+          <div class="gm-dot">▸</div>
+          <div>
+            <strong>Mises à jour continues</strong>
+            <p>L'IA évolue vite. Le programme évolue avec elle.</p>
+          </div>
+        </div>
+        <div class="gm-item">
+          <div class="gm-dot">▸</div>
+          <div>
+            <strong>Commission 50% à vie</strong>
+            <p>Recommande Growth Master et génère tes premières commissions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pricing-row">
+        <div class="price-box featured">
+          <span class="badge">⭐ Le plus populaire</span>
+          <span class="amt">27€<span class="per">/mois</span></span>
+          <span class="subtag">Sans engagement</span>
+        </div>
+        <div class="price-box std">
+          <span class="badge">All Access</span>
+          <span class="amt">97€<span class="per">/mois</span></span>
+          <span class="subtag">Accès complet</span>
+        </div>
+        <div class="price-box std">
+          <span class="badge">Annuel</span>
+          <span class="amt">797€<span class="per">/an</span></span>
+          <span class="subtag">Meilleur tarif</span>
+        </div>
+      </div>
+      <div class="garantie">
+        <div class="garantie-icon">🛡️</div>
+        <div>
+          <strong>Garantie 14 jours — sans question</strong>
+          <p>Tu essaies 14 jours. Si ce n'est pas pour toi, tu pars. Sans explication, sans engagement.</p>
+        </div>
+      </div>
+      <div class="cta-wrap">
+        <a href="https://www.skool.com/growthmaster/about?ref=e5cb5a4e25c84a71af86958e47b1deac" target="_blank" class="cta-btn">
+          Je change ma vie
+          <div class="cta-arrow">→</div>
+        </a>
+        <p class="cta-sub"><strong>À partir de 27€/mois · Sans engagement · Garantie 14 jours</strong></p>
+      </div>
+      <div class="disclaimer">
+        Growth Master est une formation et communauté en ligne. Les résultats dépendent de l'implication et de la régularité de chaque personne. Aucun revenu n'est garanti. Ce lien est un lien d'affiliation — je perçois une commission si tu rejoins, sans surcoût pour toi.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slider -->
+
+<script>
+const TOTAL = 8;
+let current = 0;
+let startX = 0;
+let isDragging = false;
+
+const slider = document.getElementById('slider');
+const progressBar = document.getElementById('progress-bar');
+const counter = document.getElementById('counter');
+const navPrev = document.getElementById('nav-prev');
+const navNext = document.getElementById('nav-next');
+const dotsContainer = document.getElementById('dots');
+
+// Slides sombres (texte clair sur les dots et flèches)
+const darkSlides = [0, 2, 4, 7]; // indices des slides noires
+
+// Créer les dots
+for (let i = 0; i < TOTAL; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'dot';
+  dot.onclick = () => goTo(i);
+  dotsContainer.appendChild(dot);
+}
+
+function goTo(index) {
+  if (index < 0 || index >= TOTAL) return;
+  current = index;
+  slider.style.transform = `translateX(-${current * 100}vw)`;
+
+  // Progress bar
+  progressBar.style.width = `${((current + 1) / TOTAL) * 100}%`;
+
+  // Counter
+  counter.textContent = `${current + 1} / ${TOTAL}`;
+
+  // Dots & couleurs selon slide claire/sombre
+  const isDark = darkSlides.includes(current);
+  counter.className = isDark ? 'light' : 'dark';
+
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.className = 'dot' + (isDark ? '' : ' dark') + (i === current ? ' active' : '');
+  });
+
+  navPrev.className = 'nav-arrow' + (current === 0 ? ' hidden' : '') + (isDark ? '' : ' dark-mode');
+  navNext.className = 'nav-arrow' + (current === TOTAL - 1 ? ' hidden' : '');
+}
+
+// Swipe touch
+slider.addEventListener('touchstart', e => {
+  startX = e.touches[0].clientX;
+  isDragging = true;
+}, { passive: true });
+
+slider.addEventListener('touchend', e => {
+  if (!isDragging) return;
+  const diff = startX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) {
+    goTo(current + (diff > 0 ? 1 : -1));
+  }
+  isDragging = false;
+});
+
+// Swipe souris (desktop)
+slider.addEventListener('mousedown', e => {
+  startX = e.clientX;
+  isDragging = true;
+});
+slider.addEventListener('mouseup', e => {
+  if (!isDragging) return;
+  const diff = startX - e.clientX;
+  if (Math.abs(diff) > 60) {
+    goTo(current + (diff > 0 ? 1 : -1));
+  }
+  isDragging = false;
+});
+slider.addEventListener('mouseleave', () => { isDragging = false; });
+
+// Clavier
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
+});
+
+// Init
+goTo(0);
+</script>
+</body>
+</html>
